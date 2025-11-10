@@ -100,14 +100,6 @@ function StudentForm({ students, setStudents, isModalVisible, setIsModalVisible,
                 </Form.Item>
 
                 <Form.Item
-                    name="nis"
-                    label="NIS (Student ID)"
-                    rules={[{ required: true, message: 'Please input the NIS (Student ID)!' }]}
-                >
-                    <Input placeholder="Input your NIS" className="rounded-lg p-2" />
-                </Form.Item>
-
-                <Form.Item
                     name="class_name"
                     label="Class"
                     rules={[{ required: true, message: 'Please input the class!' }]}

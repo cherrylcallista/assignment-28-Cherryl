@@ -36,12 +36,14 @@ function EditStudentForm({
 
     async function updateStudents(studentData: StudentTypes) {
         try {
-            const response = await fetch(`/api/students?id=${studentData.id}`, {
+            const response = await fetch(`/api/students/${studentData.id}`, {
                 method: 'PUT',
                 headers: {'Content-Type': 'application/json'},
                 body: JSON.stringify(studentData)
             })
             const result = await response.json()
+
+            console.log(result)
 
             if(result.body['is_success']) {
                 messageApi.success("Student updated.")
@@ -130,18 +132,7 @@ function EditStudentForm({
                 </Form.Item>
 
                 <Form.Item
-                    name="nis"
-                    label="NIS (Student ID)"
-                    rules={[{ required: true, message: 'Please input the NIS (Student ID)!' }]}
-                >
-                    <Input 
-                        placeholder="Input your NIS" 
-                        className="rounded-lg p-2" 
-                    />
-                </Form.Item>
-
-                <Form.Item
-                    name="class_name" // Ensure this matches the key in currentStudent object
+                    name="class_name" 
                     label="Class"
                     rules={[{ required: true, message: 'Please input the class!' }]}
                 >

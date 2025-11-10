@@ -89,7 +89,7 @@ function TableComponents({ students, setStudents, loading, loadStudents, setIsEd
         try {
             const body = { ...studentData, status: "inactive" }
 
-            const response = await fetch(`/api/students?id=${studentData.id}`, {
+            const response = await fetch(`/api/students/${studentData.id}`, {
                 method: 'PUT',
                 headers: {'Content-Type': 'application/json'},
                 body: JSON.stringify(body)

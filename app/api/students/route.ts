@@ -45,7 +45,7 @@ export async function POST(request: NextRequest) {
 
         if (response.status !== 201) {
              console.error('External API Failed Response Status:', response.status);
-             console.error('External API Failed Response Body:', data); // <--- THIS IS THE KEY LOG
+             console.error('External API Failed Response Body:', data); 
         }
 
         return NextResponse.json(data, { status: 201 });
@@ -54,39 +54,6 @@ export async function POST(request: NextRequest) {
         return NextResponse.json(
             { error: 'Failed to create user' },
             { status: 500 }
-        );
-    }
-}
-
-export async function PUT(request: NextRequest) {
-    try {
-        const searchParams = request.nextUrl.searchParams;
-        const id = searchParams.get('id') || '';
-        const body = await request.json();
-
-        const response = await fetch(
-            `https://course.summitglobal.id/students?id=${id}`,
-            {
-                method: 'PUT',
-                headers: {
-                'Content-Type': 'application/json',
-                },
-                body: JSON.stringify(body),
-            }
-        );
-
-        if (!response.ok) {
-        throw new Error('Failed to fetch data');
-        }
-
-        const data = await response.json();
-
-        return NextResponse.json(data, { status: 200 });
-    } catch (error) {
-        console.error('API Error:', error);
-        return NextResponse.json(
-        { error: 'Failed to fetch users' },
-        { status: 500 }
         );
     }
 }
